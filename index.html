@@ -205,6 +205,44 @@ mark { background: var(--mark); color: var(--mark-fg); border-radius: 4px; paddi
 .route time { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .route span { display: block; color: var(--muted); font-size: .88rem; line-height: 1.3; margin-top: 2px; }
 .route .arrow { color: var(--c); font-size: 1.3rem; margin-top: 0; }
+.grades { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; padding: 0 !important; list-style: none; max-width: none !important; }
+.grades li { margin: 0; background: var(--bg); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: .92rem; }
+.grades b { color: var(--c); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.modules { list-style: none; padding: 0 !important; margin: 8px 0 14px; display: grid; gap: 10px; max-width: none !important; }
+.module { margin: 0 !important; background: var(--bg); border-radius: 16px; padding: 12px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; }
+.module .num { grid-row: span 3; width: 36px; height: 36px; border-radius: 12px; background: var(--c); color: #fff; display: grid; place-items: center; font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; }
+.module h5 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 1.06rem; line-height: 1.3; }
+.module ul { margin: 2px 0 4px !important; padding-left: 1.1em; }
+.module li { margin: 2px 0; }
+.when { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { display: inline-block; font-weight: 800; font-size: .74rem; letter-spacing: .03em; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.pill.soft { background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+.pill.due { background: var(--stop-bg); color: var(--stop-fg); }
+.pill.today { background: var(--c); color: #fff; }
+.keydates { list-style: none; padding: 0 !important; margin: 6px 0 14px; display: grid; gap: 8px; max-width: none !important; }
+.keydates li { margin: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: baseline; background: var(--bg); border-radius: 14px; padding: 10px 14px; }
+.keydates time { font-weight: 800; color: var(--c); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.keydates time small { display: block; font-weight: 700; color: var(--muted); font-size: .82rem; }
+.keydates li.deadline time { color: var(--stop-fg); }
+.pacer-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0 10px; }
+.pacer { list-style: none; padding: 0 !important; margin: 0 0 12px; display: grid; gap: 8px; max-width: none !important; }
+.pday { margin: 0 !important; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; scroll-margin-top: 150px; }
+.pday .date { text-align: center; background: var(--bg); border-radius: 12px; padding: 6px 4px; line-height: 1.1; }
+.pday .date small { display: block; font-weight: 800; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pday .date b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.35rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pday .date b.range { font-size: 1rem; padding-block: 3px; }
+.pday .body { min-width: 0; }
+.pday .top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 4px; }
+.pday h5 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
+.pday .note { margin: 0; color: var(--muted); }
+.pday .check { padding: 4px 0; }
+.pday.rest { background: var(--bg); border-style: dashed; }
+.pday.rest .date { background: var(--surface); }
+.pday.duebox { border-color: color-mix(in srgb, var(--stop-fg) 35%, transparent); }
+.pday.is-today { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent); }
+.pday.is-today .date { background: var(--c); }
+.pday.is-today .date small, .pday.is-today .date b { color: #fff; }
+.pday.past:not(.is-today) { opacity: .62; }
 .scen { list-style: none; padding: 0 !important; margin: 6px 0 12px; display: grid; gap: 8px; }
 .scen li { background: var(--bg); border-radius: 14px; padding: 10px 14px; margin: 0; }
 .scen b { display: block; }
@@ -263,6 +301,9 @@ footer .wrap > p { margin: 0; text-align: center; background: var(--surface); bo
   .chip { flex: none; }
 }
 @media (max-width: 560px) {
+  .keydates li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pday { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 10px 12px; }
+  .pday .date b { font-size: 1.15rem; }
   .wrap { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
   .two, .timeline, .people, .pack-grid, .flights { grid-template-columns: minmax(0, 1fr); }
   .formula { gap: 5px; font-size: .82rem; }
@@ -417,6 +458,55 @@ const PACKING = [
   { group: "Tech & school", items: ["Bible", "Christian Reflections on the Leadership Challenge (Kouzes & Posner, eds.)", "The Freedom of Self-Forgetfulness (Dr. Timothy Keller)", "LPI Assessment results", "Case study notes, book notes, River Crossing Project Proposal", "Leadership Summit Notebook", "Chargers", "Pen / pencil"] }
 ];
 
+const MODULES = [
+  { n: 1, name: "Leadership Introduction", suggested: "Dec 11", due: "Dec 11", tasks: ["Complete the Leadership Summit Student Survey in Canvas.", "Begin reading <em>Christian Reflections on the Leadership Challenge</em>, if time allows. Record ideas, quotes, questions and reflections in the Reading Notes section of your workbook. You’ll submit these notes in Module 3."] },
+  { n: 2, name: "The Discovery Worksheets", suggested: "Dec 17", due: "Dec 23, 11:59 pm", tasks: ["Journey Line", "Environmental Analysis I &amp; II", "Values Exercise / Personal Mission", "My Personal Mission Plan", "Upload images of the required workbook pages to Canvas."] },
+  { n: 3, name: "<em>Christian Reflections on the Leadership Challenge</em>", suggested: "Dec 21", due: "Dec 23, 11:59 pm", tasks: ["Read chapters 1–8, recording 3–4 meaningful ideas or quotes for each set of chapters in your Reading Notes.", "Upload images of your completed notes to Canvas."] },
+  { n: 4, name: "Case Study and <em>The Freedom of Self-Forgetfulness</em>", suggested: "Dec 23", due: "Dec 23, 11:59 pm", tasks: ["Case Study: read the assigned case in Canvas. Identify the key challenges, relevant leadership principles and potential solutions, and record your analysis in the Case Study Notes section of your workbook.", "<em>The Freedom of Self-Forgetfulness</em>: read the book and record at least eight meaningful quotes, concepts or personal reflections in your Reading Notes."] },
+  { n: 5, name: "River Crossing Project", suggested: "Dec 30", due: "Dec 30, 11:59 pm", tasks: ["Develop your River Crossing Project Proposal, incorporating one of the Five Practices of Exemplary Leadership.", "Create a brief visual presentation (5–7 slides), then record and upload your three-minute River Crossing presentation to Canvas."] }
+];
+
+/* Day-by-day pacer, from the course workbook. Dates are in 2026–27; "to" marks a range. */
+const PACER = [
+  { from: "2026-12-04", title: "First class session", tasks: ["Attend the first class session, 11:00 am – 1:00 pm in MBB 201 on ACU’s campus (mandatory)"] },
+  { from: "2026-12-05", to: "2026-12-11", title: "Module 1 · Leadership Introduction", tasks: ["Complete the Leadership Summit Student Survey in Canvas", "Begin reading <em>Christian Reflections</em>, if time allows"], due: "Survey due Dec 11" },
+  { from: "2026-12-12", to: "2026-12-13", rest: true, title: "Weekend", note: "No assignments scheduled. Catch up if you need to, or keep reading <em>Christian Reflections</em>." },
+  { from: "2026-12-14", title: "Module 2 · Discovery Worksheets", tasks: ["Complete the Journey Line"] },
+  { from: "2026-12-15", title: "Module 2 · Discovery Worksheets", tasks: ["Complete Environmental Analysis I &amp; II"] },
+  { from: "2026-12-16", title: "Module 2 · Discovery Worksheets", tasks: ["Complete the Values Exercise / Personal Mission"] },
+  { from: "2026-12-17", title: "Module 2 · Discovery Worksheets", tasks: ["Complete My Personal Mission Plan", "Upload images of your completed worksheets to Canvas"] },
+  { from: "2026-12-18", title: "Module 3 · <em>Christian Reflections</em>", tasks: ["Read chapters 1–3 and record 3–4 meaningful ideas or quotes"] },
+  { from: "2026-12-19", title: "Module 3 · <em>Christian Reflections</em>", tasks: ["Read chapters 4–6 and record 3–4 meaningful ideas or quotes"] },
+  { from: "2026-12-20", rest: true, title: "Day off", note: "No assignments scheduled." },
+  { from: "2026-12-21", title: "Module 3 · <em>Christian Reflections</em>", tasks: ["Read chapters 7–8 and record 3–4 meaningful ideas or quotes", "Upload images of your Reading Notes to Canvas"] },
+  { from: "2026-12-22", title: "Module 4 · Case Study", tasks: ["Read the assigned case in Canvas and record your analysis in the Case Study Notes section"] },
+  { from: "2026-12-23", title: "Module 4 · <em>The Freedom of Self-Forgetfulness</em>", tasks: ["Read the book and record at least eight quotes, concepts or reflections", "Make sure Modules 2–4 are submitted in Canvas"], due: "Modules 2–4 due 11:59 pm" },
+  { from: "2026-12-24", to: "2026-12-27", rest: true, title: "Merry Christmas! Take time off", note: "Reflect on Jesus Christ and enjoy time with your family!" },
+  { from: "2026-12-28", title: "Module 5 · River Crossing Project", tasks: ["Review the River Crossing Project instructions", "Reflect on your Environmental Analyses, Core Values and Personal Mission Statement"] },
+  { from: "2026-12-29", title: "Module 5 · River Crossing Project", tasks: ["Develop your River Crossing Project Proposal, incorporating one of the Five Practices of Exemplary Leadership"] },
+  { from: "2026-12-30", title: "Module 5 · River Crossing Project", tasks: ["Create a brief visual presentation (5–7 slides)", "Record and upload your three-minute River Crossing presentation to Canvas"], due: "Module 5 due 11:59 pm" },
+  { from: "2026-12-31", to: "2027-01-01", rest: true, title: "Happy New Year! Take time off", note: "Rest up for the trip." },
+  { from: "2027-01-02", summit: true, title: "See you on the mountain!", note: "Travel day. See <a href=\"#q-arrive\" data-open=\"q-arrive\">flight and bus times</a>." }
+];
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], WK = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const pd = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+function pacerDate(e) {
+  const a = pd(e.from);
+  if (!e.to) return `<small>${WK[a.getDay()]}</small><b>${MON[a.getMonth()]} ${a.getDate()}</b>`;
+  const b = pd(e.to);
+  const range = a.getMonth() === b.getMonth() ? `${MON[a.getMonth()]} ${a.getDate()}–${b.getDate()}` : `${MON[a.getMonth()]} ${a.getDate()} – ${MON[b.getMonth()]} ${b.getDate()}`;
+  return `<small>${WK[a.getDay()]}–${WK[b.getDay()]}</small><b class="range">${range}</b>`;
+}
+const pacerHTML = () => PACER.map((e, i) => `
+  <li class="pday${e.rest ? " rest" : ""}${e.due ? " duebox" : ""}" data-from="${e.from}" data-to="${e.to || e.from}" id="pacer-${i}">
+    <div class="date">${pacerDate(e)}</div>
+    <div class="body">
+      <div class="top"><h5>${e.title}</h5>${e.due ? `<span class="pill due">${e.due}</span>` : ""}<span class="pill today" hidden>Today</span></div>
+      ${e.note ? `<p class="note">${e.note}</p>` : ""}
+      ${(e.tasks || []).map((t, j) => `<label class="check" for="pc-${i}-${j}"><input type="checkbox" id="pc-${i}-${j}" data-pace="pc-${i}-${j}"><span>${t}</span></label>`).join("")}
+    </div>
+  </li>`).join("");
+
 const PEOPLE = [
   { name: "Jennifer Golden", role: "Program Director", email: "jennifer.golden@acu.edu", phone: "(318) 751-6993", av: "var(--c-course)" },
   { name: "Tim and Lindsey Kennedy", role: "Travel Coordinators", phone: "(325) 400-5237", av: "var(--c-travel)" },
@@ -539,17 +629,36 @@ const FAQ = [
       <li>Firearms</li>
     </ul></div>` },
 
-  { id: "start", cat: "course", q: "When do I need to start the coursework?", a: `
-    <div class="callout info"><strong>Coming soon</strong><p>Coursework details for Leadership Summit 2027 are still being finalized. The date the online Canvas module opens will be shared here as soon as it’s set.</p></div>
-    <ul>
-      <li>A preferred planner will be provided so you can stay on track and complete assignments at a steady, manageable pace.</li>
-    </ul>` },
+  { id: "start", cat: "course", q: "What coursework do I need to complete before Summit?", a: `
+    <p>Leadership Summit is a 3-credit course: <strong>BUSA 435, Christian Business Leadership Perspectives</strong>. Pre-Summit coursework is organized into five modules in Canvas. It’s self-paced, but each module has a suggested finish date to keep you on track and an official deadline.</p>
+    <ol class="modules">${MODULES.map(m => `
+      <li class="module"><span class="num" aria-hidden="true">${m.n}</span><h5>Module ${m.n}: ${m.name}</h5>
+        <ul>${m.tasks.map(t => `<li>${t}</li>`).join("")}</ul>
+        <div class="when"><span class="pill soft">Suggested: finish by ${m.suggested}</span><span class="pill due">Due ${m.due}</span></div></li>`).join("")}
+    </ol>
+    <h4>After Summit</h4>
+    <p>You’ll finish with a <strong>Final Reflection</strong>: revisit your River Crossing Project, consider how your thinking has changed and name the actions you’ll take next. Instructions for post-Summit assignments will be given during Summit and in Canvas, and everything is due by the end of January.</p>
+    <h4>How the course is graded</h4>
+    <ul class="grades"><li><b>20%</b>Participation</li><li><b>20%</b>River Crossing Project</li><li><b>50%</b>Assignments</li><li><b>10%</b>Final Reflection</li></ul>
+    <div class="callout warn"><strong>Do your own work</strong><p>Discovery worksheets, reading reflections, case analyses and your River Crossing Project should reflect your own thinking and experiences. Don’t use ChatGPT or other AI tools to complete these assignments.</p></div>` },
 
   { id: "due", cat: "course", q: "When is the coursework due?", a: `
-    <div class="callout info"><strong>Coming soon</strong><p>Assignment due dates haven’t been set yet. Once they are, all due dates will be posted on Canvas and shared here.</p></div>
-    <ul>
-      <li>We strongly advise finishing assignments well in advance.</li>
-    </ul>` },
+    <ul class="keydates">
+      <li><time>Fri, Dec 4<small>11:00 am – 1:00 pm</small></time><span><strong>First class session</strong> (mandatory) in MBB 201 on ACU’s campus</span></li>
+      <li class="deadline"><time>Fri, Dec 11</time><span><strong>Initial Student Survey</strong> (Module 1)</span></li>
+      <li class="deadline"><time>Wed, Dec 23<small>11:59 pm</small></time><span><strong>Modules 2–4</strong>: Discovery Worksheets, <em>Christian Reflections</em> reading notes, Case Study and <em>The Freedom of Self-Forgetfulness</em></span></li>
+      <li class="deadline"><time>Wed, Dec 30<small>11:59 pm</small></time><span><strong>Module 5</strong>: River Crossing Project proposal and recorded presentation</span></li>
+      <li><time>Jan 2 – 8</time><span><strong>Leadership Summit</strong> in Colorado</span></li>
+      <li class="deadline"><time>End of January</time><span><strong>Post-Summit assignments</strong>, including the Final Reflection</span></li>
+    </ul>
+    <div class="callout stop"><strong>Late work isn’t accepted</strong><p>Assignments must be submitted by their deadlines to receive credit.</p></div>
+    <p>All assignments and official deadlines are in Canvas under Modules. Check Canvas and your ACU email regularly over Christmas break. For a day-by-day plan, see the <a href="#q-pacer" data-open="q-pacer">break pacer</a>.</p>` },
+
+  { id: "pacer", cat: "course", q: "What should I work on each day of break?", a: `
+    <p>Here’s the suggested day-by-day schedule from the course workbook. Check off each task as you finish it. Your checks are saved in this browser.</p>
+    <div class="pacer-head"><span class="pack-count" id="pace-count">0 of 0 done</span><div class="progress" aria-hidden="true"><i id="pace-bar"></i></div><button class="btn-ghost" id="pace-today" type="button" hidden>Jump to today</button><button class="btn-ghost" id="pace-reset" type="button">Clear checks</button></div>
+    <ol class="pacer">${pacerHTML()}</ol>
+    <p class="tz">Official deadlines are in Canvas under Modules.</p>` },
 
   { id: "contact", cat: "contact", q: "How do I contact the Leadership Summit Team?", a: `
     <div class="people">${PEOPLE.map(p => `
@@ -589,6 +698,7 @@ function render() {
 
   FAQ.forEach(f => { const doc = new DOMParser().parseFromString(f.a, "text/html"); doc.querySelectorAll("button").forEach(b => b.remove()); f.text = (f.q + " " + doc.body.textContent).toLowerCase().replace(/\s+/g, " "); });
   renderPacking();
+  setupPacer();
 }
 
 /* ---------- Packing checklist ---------- */
@@ -608,6 +718,42 @@ function updatePack() {
   $("#pack-count").textContent = `${done} of ${boxes.length} packed`;
   $("#pack-bar").style.width = (boxes.length ? done / boxes.length * 100 : 0) + "%";
 }
+
+/* ---------- Break pacer ---------- */
+const PACE_KEY = "summit27-pacer";
+let paced = store(PACE_KEY) || {};
+function setupPacer() {
+  document.querySelectorAll("[data-pace]").forEach(b => { b.checked = !!paced[b.dataset.pace]; });
+  const t = new Date(); const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  let todayRow = null;
+  document.querySelectorAll(".pday").forEach(r => {
+    const isToday = today >= r.dataset.from && today <= r.dataset.to;
+    r.classList.toggle("is-today", isToday);
+    r.classList.toggle("past", today > r.dataset.to);
+    r.querySelector(".pill.today").hidden = !isToday;
+    if (isToday) todayRow = r;
+  });
+  const jump = $("#pace-today");
+  if (jump) { jump.hidden = !todayRow; jump.onclick = () => todayRow && todayRow.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  updatePace();
+}
+function updatePace() {
+  const boxes = document.querySelectorAll("[data-pace]");
+  const done = [...boxes].filter(b => b.checked).length;
+  const c = $("#pace-count"); if (!c) return;
+  c.textContent = `${done} of ${boxes.length} done`;
+  $("#pace-bar").style.width = (boxes.length ? done / boxes.length * 100 : 0) + "%";
+}
+document.addEventListener("change", e => {
+  const b = e.target.closest("[data-pace]"); if (!b) return;
+  if (b.checked) paced[b.dataset.pace] = true; else delete paced[b.dataset.pace];
+  store(PACE_KEY, paced); updatePace();
+});
+document.addEventListener("click", e => {
+  if (e.target.id !== "pace-reset") return;
+  paced = {}; store(PACE_KEY, paced);
+  document.querySelectorAll("[data-pace]").forEach(b => b.checked = false); updatePace();
+});
 
 /* ---------- Search & filter ---------- */
 function clearMarks(root) {
